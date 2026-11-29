@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextBlast</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<style>
+  html,body{margin:0;height:100%;background:#0F1B2D;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#0F1B2D}
+  #carga{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:500 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#aab6c8;transition:opacity .3s}
+  #carga img{width:220px;height:auto}
+  #carga i{width:44px;height:4px;border-radius:2px;background:#FF6B1A;animation:p 1s ease-in-out infinite alternate}
+  @keyframes p{from{opacity:.3}to{opacity:1}}
+  #carga.fim{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="carga" role="status"><img src="img/logo.svg" alt="NextBlast" width="220" height="56"><i></i><span>Carregando…</span></div>
+<iframe id="app" title="NextBlast" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+/* Endereço do app no Google (Implantar > Gerenciar implantações), terminando em /exec */
+var APP = "COLE_AQUI_O_ENDERECO_QUE_TERMINA_EM_/exec";
+
+(function () {
+  var f = document.getElementById("app"), c = document.getElementById("carga");
+  if (!/\/exec$/.test(APP)) { c.querySelector("span").textContent = "Endereço do app ainda não configurado."; return; }
+  f.addEventListener("load", function () { c.className = "fim"; });
+  /* repassa a chave de acesso (?k=...) e o que mais vier no endereço */
+  f.src = APP + location.search + location.hash;
+})();
+</script>
+</body>
+</html>
